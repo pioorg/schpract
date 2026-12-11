@@ -1,0 +1,1600 @@
+<!doctype html>
+<!--
+SPDX-License-Identifier: GPL-3.0-only
+
+Czasowniki nieregularne - trening angielskiego
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License version 3,
+as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program (LICENSE.txt). If not, see https://www.gnu.org/licenses/.
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Czasowniki nieregularne - trening angielskiego</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #173c37; background: #f3f5ef; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 40px 24px; }
+main { max-width: 1060px; margin: auto; }
+header { margin-bottom: 32px; }
+.eyebrow { font-size: 12px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: #58716b; }
+h1 { font-size: clamp(28px, 5vw, 42px); letter-spacing: -.04em; margin: 10px 0; }
+p { line-height: 1.6; }
+.subtitle, .note { color: #5b706a; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 24px; align-items: start; }
+.card { background: #fff; border: 1px solid #dde5dc; border-radius: 24px; padding: 28px; }
+.topline { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.timer { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.timer.urgent { color: #ac3c2d; }
+progress { width: 100%; height: 8px; border: 0; border-radius: 8px; overflow: hidden; margin-top: 14px; background: #e8eee8; accent-color: #287967; }
+progress::-webkit-progress-bar { background: #e8eee8; }
+progress::-webkit-progress-value { background: #287967; }
+progress::-moz-progress-bar { background: #287967; }
+.question { padding: 36px 0 28px; text-align: center; }
+h2 { font-size: clamp(30px, 6vw, 48px); margin: 10px 0; letter-spacing: -.03em; }
+label { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 650; }
+select { width: 100%; max-width: 360px; min-height: 48px; padding: 12px; border: 2px solid #bccdc4; border-radius: 12px; background: white; color: #173c37; font: 600 16px system-ui; }
+#submit { width: 100%; }
+dialog { width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 24px; border: 1px solid #dde5dc; border-radius: 20px; color: #173c37; }
+dialog::backdrop { background: rgb(15 35 30 / .45); }
+dialog h2 { font-size: 24px; margin: 0 0 24px; }
+dialog select { max-width: none; margin-bottom: 20px; }
+.dialog-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.dialog-actions button { flex: 1 1 auto; }
+input { width: 100%; min-width: 0; border: 2px solid #bccdc4; border-radius: 12px; padding: 14px 16px; font: 650 24px system-ui; color: #173c37; background: #fff; }
+button { border: none; border-radius: 12px; padding: 14px 20px; font: 650 15px system-ui; cursor: pointer; background: #216b59; color: #fff; }
+button:hover { filter: brightness(.93); }
+@keyframes start-glow {
+ 0%, 100% { background-color: #216b59; box-shadow: 0 0 0 0 rgb(50 136 115 / 0); }
+ 50% { background-color: #38977e; box-shadow: 0 0 14px 3px rgb(50 136 115 / .25); }
+}
+#toggle.awaiting-start { animation: start-glow 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+ #toggle.awaiting-start { animation-duration: 4s; }
+}
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #d4952d; outline-offset: 3px; }
+.secondary { background: #eaf0e9; color: #244b41; }
+.note { font-size: 13px; }
+#feedback { min-height: 76px; padding: 16px 0; line-height: 1.5; font-weight: 600; }
+#feedback.good { color: #216b59; }
+#feedback.bad { color: #a13b2f; }
+.controls { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #e5ebe4; padding-top: 20px; }
+aside h2 { font-size: 21px; margin: 0 0 16px; }
+.stats { display: flex; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid #e5ebe4; }
+.stats strong { display: block; font-size: 28px; }
+h3 { font-size: 15px; margin: 24px 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 9px; background: #e8f3ec; color: #205a40; font-weight: 750; }
+.chip small { font-size: 11px; font-weight: 500; }
+.errors .chip { background: #fbece5; color: #903b29; }
+.empty { color: #728078; font-size: 13px; margin: 0; }
+footer { font-size: 12px; color: #687b72; margin-top: 24px; }
+@media (max-width: 720px) {
+ body { padding: 16px 12px; }
+ header { margin-bottom: 16px; }
+ header .eyebrow { display: none; }
+ h1 { font-size: 26px; }
+ .subtitle { font-size: 14px; margin: 8px 0; }
+ .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+ .card { min-width: 0; padding: 16px; border-radius: 16px; }
+ .question { padding: 16px 0 12px; }
+ .question .eyebrow { font-size: 10px; }
+ h2 { font-size: 32px; margin: 6px 0; }
+ input { padding: 10px; }
+ button { min-height: 44px; padding: 10px 12px; touch-action: manipulation; }
+ #hint { margin: 8px 0; }
+ #feedback { min-height: 68px; padding: 10px 0; font-size: 14px; }
+ .controls { padding-top: 12px; flex-wrap: wrap; }
+ .timer { white-space: nowrap; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Małe kroki · lepszy angielski</div><h1>Wybierz formę. Ćwicz czasowniki.</h1><p class="subtitle">20 sekund na odpowiedź. Wybierz formę i zakres czasowników. Ćwicz tak długo, jak chcesz.</p>
+<p class="note" id="selection-summary" aria-live="polite">Naciśnij „Rozpocznij”, aby wybrać formę i zakres.</p>
+</header>
+<div class="layout">
+<section class="card" aria-label="Ćwiczenie">
+<div class="topline"><span class="eyebrow" id="round">Gotowy do treningu?</span><span class="timer" id="timer" aria-label="Pozostały czas">20 s</span></div>
+<progress id="timebar" max="20000" value="20000" aria-label="Pozostały czas na odpowiedź"></progress>
+<div class="question"><div class="eyebrow" id="prompt">Wybierz ustawienia treningu</div><h2 id="verb" aria-live="polite">Zaczynamy?</h2></div>
+<form id="form">
+<label id="answer-label" for="answer">Twoja odpowiedź</label>
+<input id="answer" lang="en" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" enterkeyhint="done" autocorrect="off" placeholder="Najpierw rozpocznij trening" aria-describedby="hint" disabled>
+<p class="note" id="hint">Po wybraniu formy i poziomu wpisz tutaj odpowiedź małymi literami.</p>
+<button id="submit" disabled>Sprawdź ↵</button>
+</form>
+<div id="feedback" role="status">Naciśnij „Rozpocznij”, gdy będziesz gotowy.</div>
+<div class="controls"><button id="toggle" class="awaiting-start" type="button">Rozpocznij</button><button id="reset" class="secondary" type="button">Od nowa</button></div>
+</section>
+<aside class="card"><h2 id="stats-title">Twój trening</h2><div class="stats"><div><strong id="correct">0</strong><span class="note">poprawnych</span></div><div><strong id="wrong">0</strong><span class="note">błędnych</span></div></div>
+<h3>✓ Poprawne odpowiedzi</h3><div class="chips" id="good-list"></div>
+<h3>↻ Do powtórzenia</h3><div class="chips errors" id="bad-list"></div>
+<p class="note">Czasownik jest tylko na jednej liście, zgodnie z ostatnią odpowiedzią. Przy nim zobaczysz łączną liczbę poprawnych lub błędnych odpowiedzi w wybranym trybie.</p>
+<p class="note">Pomyłki zwiększają szansę ponownego wylosowania czasownika. Poprawne odpowiedzi stopniowo ją zmniejszają. Brak odpowiedzi w czasie liczy się jako błąd.</p>
+</aside>
+</div>
+<footer>Trening czasowników nieregularnych · Działa offline · Wyniki dotyczą bieżącej sesji i znikają po odświeżeniu strony.<br>Licencja: <a href="LICENSE.txt" rel="license">GNU GPL v3</a> · Program udostępniany bez gwarancji.</footer>
+<noscript>Włącz JavaScript w przeglądarce, aby uruchomić ćwiczenie.</noscript>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+<form id="settings-form">
+<h2 id="settings-title">Ustawienia treningu</h2>
+<label for="mode">Forma czasownika</label>
+<select id="mode" autofocus><option value="simple">II forma - Past Simple</option><option value="participle">III forma - Past Participle</option></select>
+<label for="scope">Poziom</label>
+<select id="scope"><option value="40">40 - podstawowy</option><option value="80">80 - średni</option><option value="141">141 - zaawansowany</option></select>
+<p class="note">20 sekund na odpowiedź. Wpisujesz samą formę, np. went lub gone.</p>
+<div class="dialog-actions"><button type="button" class="secondary" id="cancel-settings">Anuluj</button><button type="submit">Zatwierdź i rozpocznij</button></div>
+</form>
+</dialog>
+<script>
+'use strict';
+const verbData = [
+ [
+  "arise",
+  [
+   "arose"
+  ],
+  [
+   "arisen"
+  ]
+ ],
+ [
+  "awake",
+  [
+   "awoke",
+   "awaked"
+  ],
+  [
+   "awoken",
+   "awaked"
+  ]
+ ],
+ [
+  "be",
+  [
+   "was",
+   "were"
+  ],
+  [
+   "been"
+  ]
+ ],
+ [
+  "bear",
+  [
+   "bore"
+  ],
+  [
+   "borne"
+  ]
+ ],
+ [
+  "beat",
+  [
+   "beat"
+  ],
+  [
+   "beaten"
+  ]
+ ],
+ [
+  "become",
+  [
+   "became"
+  ],
+  [
+   "become"
+  ]
+ ],
+ [
+  "begin",
+  [
+   "began"
+  ],
+  [
+   "begun"
+  ]
+ ],
+ [
+  "bend",
+  [
+   "bent"
+  ],
+  [
+   "bent"
+  ]
+ ],
+ [
+  "bet",
+  [
+   "bet"
+  ],
+  [
+   "bet"
+  ]
+ ],
+ [
+  "bind",
+  [
+   "bound"
+  ],
+  [
+   "bound"
+  ]
+ ],
+ [
+  "bite",
+  [
+   "bit"
+  ],
+  [
+   "bitten"
+  ]
+ ],
+ [
+  "bleed",
+  [
+   "bled"
+  ],
+  [
+   "bled"
+  ]
+ ],
+ [
+  "blow",
+  [
+   "blew"
+  ],
+  [
+   "blown"
+  ]
+ ],
+ [
+  "break",
+  [
+   "broke"
+  ],
+  [
+   "broken"
+  ]
+ ],
+ [
+  "breed",
+  [
+   "bred"
+  ],
+  [
+   "bred"
+  ]
+ ],
+ [
+  "bring",
+  [
+   "brought"
+  ],
+  [
+   "brought"
+  ]
+ ],
+ [
+  "build",
+  [
+   "built"
+  ],
+  [
+   "built"
+  ]
+ ],
+ [
+  "burn",
+  [
+   "burned",
+   "burnt"
+  ],
+  [
+   "burned",
+   "burnt"
+  ]
+ ],
+ [
+  "buy",
+  [
+   "bought"
+  ],
+  [
+   "bought"
+  ]
+ ],
+ [
+  "cast",
+  [
+   "cast"
+  ],
+  [
+   "cast"
+  ]
+ ],
+ [
+  "catch",
+  [
+   "caught"
+  ],
+  [
+   "caught"
+  ]
+ ],
+ [
+  "choose",
+  [
+   "chose"
+  ],
+  [
+   "chosen"
+  ]
+ ],
+ [
+  "cling",
+  [
+   "clung"
+  ],
+  [
+   "clung"
+  ]
+ ],
+ [
+  "come",
+  [
+   "came"
+  ],
+  [
+   "come"
+  ]
+ ],
+ [
+  "cost",
+  [
+   "cost"
+  ],
+  [
+   "cost"
+  ]
+ ],
+ [
+  "creep",
+  [
+   "crept"
+  ],
+  [
+   "crept"
+  ]
+ ],
+ [
+  "cut",
+  [
+   "cut"
+  ],
+  [
+   "cut"
+  ]
+ ],
+ [
+  "deal",
+  [
+   "dealt"
+  ],
+  [
+   "dealt"
+  ]
+ ],
+ [
+  "dig",
+  [
+   "dug"
+  ],
+  [
+   "dug"
+  ]
+ ],
+ [
+  "do",
+  [
+   "did"
+  ],
+  [
+   "done"
+  ]
+ ],
+ [
+  "draw",
+  [
+   "drew"
+  ],
+  [
+   "drawn"
+  ]
+ ],
+ [
+  "dream",
+  [
+   "dreamed",
+   "dreamt"
+  ],
+  [
+   "dreamed",
+   "dreamt"
+  ]
+ ],
+ [
+  "drink",
+  [
+   "drank"
+  ],
+  [
+   "drunk"
+  ]
+ ],
+ [
+  "drive",
+  [
+   "drove"
+  ],
+  [
+   "driven"
+  ]
+ ],
+ [
+  "eat",
+  [
+   "ate"
+  ],
+  [
+   "eaten"
+  ]
+ ],
+ [
+  "fall",
+  [
+   "fell"
+  ],
+  [
+   "fallen"
+  ]
+ ],
+ [
+  "feed",
+  [
+   "fed"
+  ],
+  [
+   "fed"
+  ]
+ ],
+ [
+  "feel",
+  [
+   "felt"
+  ],
+  [
+   "felt"
+  ]
+ ],
+ [
+  "fight",
+  [
+   "fought"
+  ],
+  [
+   "fought"
+  ]
+ ],
+ [
+  "find",
+  [
+   "found"
+  ],
+  [
+   "found"
+  ]
+ ],
+ [
+  "fit",
+  [
+   "fit",
+   "fitted"
+  ],
+  [
+   "fit",
+   "fitted"
+  ]
+ ],
+ [
+  "flee",
+  [
+   "fled"
+  ],
+  [
+   "fled"
+  ]
+ ],
+ [
+  "fling",
+  [
+   "flung"
+  ],
+  [
+   "flung"
+  ]
+ ],
+ [
+  "fly",
+  [
+   "flew"
+  ],
+  [
+   "flown"
+  ]
+ ],
+ [
+  "forbid",
+  [
+   "forbade"
+  ],
+  [
+   "forbidden"
+  ]
+ ],
+ [
+  "forget",
+  [
+   "forgot"
+  ],
+  [
+   "forgotten"
+  ]
+ ],
+ [
+  "forgive",
+  [
+   "forgave"
+  ],
+  [
+   "forgiven"
+  ]
+ ],
+ [
+  "forsake",
+  [
+   "forsook"
+  ],
+  [
+   "forsaken"
+  ]
+ ],
+ [
+  "foretell",
+  [
+   "foretold"
+  ],
+  [
+   "foretold"
+  ]
+ ],
+ [
+  "freeze",
+  [
+   "froze"
+  ],
+  [
+   "frozen"
+  ]
+ ],
+ [
+  "get",
+  [
+   "got"
+  ],
+  [
+   "got",
+   "gotten"
+  ]
+ ],
+ [
+  "give",
+  [
+   "gave"
+  ],
+  [
+   "given"
+  ]
+ ],
+ [
+  "go",
+  [
+   "went"
+  ],
+  [
+   "gone"
+  ]
+ ],
+ [
+  "grind",
+  [
+   "ground"
+  ],
+  [
+   "ground"
+  ]
+ ],
+ [
+  "grow",
+  [
+   "grew"
+  ],
+  [
+   "grown"
+  ]
+ ],
+ [
+  "hang",
+  [
+   "hung"
+  ],
+  [
+   "hung"
+  ]
+ ],
+ [
+  "have",
+  [
+   "had"
+  ],
+  [
+   "had"
+  ]
+ ],
+ [
+  "hear",
+  [
+   "heard"
+  ],
+  [
+   "heard"
+  ]
+ ],
+ [
+  "hide",
+  [
+   "hid"
+  ],
+  [
+   "hidden"
+  ]
+ ],
+ [
+  "hit",
+  [
+   "hit"
+  ],
+  [
+   "hit"
+  ]
+ ],
+ [
+  "hold",
+  [
+   "held"
+  ],
+  [
+   "held"
+  ]
+ ],
+ [
+  "hurt",
+  [
+   "hurt"
+  ],
+  [
+   "hurt"
+  ]
+ ],
+ [
+  "keep",
+  [
+   "kept"
+  ],
+  [
+   "kept"
+  ]
+ ],
+ [
+  "kneel",
+  [
+   "knelt",
+   "kneeled"
+  ],
+  [
+   "knelt",
+   "kneeled"
+  ]
+ ],
+ [
+  "knit",
+  [
+   "knit",
+   "knitted"
+  ],
+  [
+   "knit",
+   "knitted"
+  ]
+ ],
+ [
+  "know",
+  [
+   "knew"
+  ],
+  [
+   "known"
+  ]
+ ],
+ [
+  "lay",
+  [
+   "laid"
+  ],
+  [
+   "laid"
+  ]
+ ],
+ [
+  "lead",
+  [
+   "led"
+  ],
+  [
+   "led"
+  ]
+ ],
+ [
+  "leap",
+  [
+   "leapt",
+   "leaped"
+  ],
+  [
+   "leapt",
+   "leaped"
+  ]
+ ],
+ [
+  "learn",
+  [
+   "learnt",
+   "learned"
+  ],
+  [
+   "learnt",
+   "learned"
+  ]
+ ],
+ [
+  "leave",
+  [
+   "left"
+  ],
+  [
+   "left"
+  ]
+ ],
+ [
+  "lend",
+  [
+   "lent"
+  ],
+  [
+   "lent"
+  ]
+ ],
+ [
+  "let",
+  [
+   "let"
+  ],
+  [
+   "let"
+  ]
+ ],
+ [
+  "lie",
+  [
+   "lay"
+  ],
+  [
+   "lain"
+  ]
+ ],
+ [
+  "light",
+  [
+   "lighted",
+   "lit"
+  ],
+  [
+   "lighted",
+   "lit"
+  ]
+ ],
+ [
+  "lose",
+  [
+   "lost"
+  ],
+  [
+   "lost"
+  ]
+ ],
+ [
+  "make",
+  [
+   "made"
+  ],
+  [
+   "made"
+  ]
+ ],
+ [
+  "mean",
+  [
+   "meant"
+  ],
+  [
+   "meant"
+  ]
+ ],
+ [
+  "meet",
+  [
+   "met"
+  ],
+  [
+   "met"
+  ]
+ ],
+ [
+  "pay",
+  [
+   "paid"
+  ],
+  [
+   "paid"
+  ]
+ ],
+ [
+  "prove",
+  [
+   "proved"
+  ],
+  [
+   "proved",
+   "proven"
+  ]
+ ],
+ [
+  "put",
+  [
+   "put"
+  ],
+  [
+   "put"
+  ]
+ ],
+ [
+  "quit",
+  [
+   "quit",
+   "quitted"
+  ],
+  [
+   "quit",
+   "quitted"
+  ]
+ ],
+ [
+  "read",
+  [
+   "read"
+  ],
+  [
+   "read"
+  ]
+ ],
+ [
+  "ride",
+  [
+   "rode"
+  ],
+  [
+   "ridden"
+  ]
+ ],
+ [
+  "ring",
+  [
+   "rang"
+  ],
+  [
+   "rung"
+  ]
+ ],
+ [
+  "rise",
+  [
+   "rose"
+  ],
+  [
+   "risen"
+  ]
+ ],
+ [
+  "run",
+  [
+   "ran"
+  ],
+  [
+   "run"
+  ]
+ ],
+ [
+  "saw",
+  [
+   "sawed"
+  ],
+  [
+   "sawn",
+   "sawed"
+  ]
+ ],
+ [
+  "say",
+  [
+   "said"
+  ],
+  [
+   "said"
+  ]
+ ],
+ [
+  "see",
+  [
+   "saw"
+  ],
+  [
+   "seen"
+  ]
+ ],
+ [
+  "seek",
+  [
+   "sought"
+  ],
+  [
+   "sought"
+  ]
+ ],
+ [
+  "sell",
+  [
+   "sold"
+  ],
+  [
+   "sold"
+  ]
+ ],
+ [
+  "send",
+  [
+   "sent"
+  ],
+  [
+   "sent"
+  ]
+ ],
+ [
+  "set",
+  [
+   "set"
+  ],
+  [
+   "set"
+  ]
+ ],
+ [
+  "shake",
+  [
+   "shook"
+  ],
+  [
+   "shaken"
+  ]
+ ],
+ [
+  "shed",
+  [
+   "shed"
+  ],
+  [
+   "shed"
+  ]
+ ],
+ [
+  "shine",
+  [
+   "shone",
+   "shined"
+  ],
+  [
+   "shone",
+   "shined"
+  ]
+ ],
+ [
+  "shoot",
+  [
+   "shot"
+  ],
+  [
+   "shot"
+  ]
+ ],
+ [
+  "show",
+  [
+   "showed"
+  ],
+  [
+   "shown",
+   "showed"
+  ]
+ ],
+ [
+  "shrink",
+  [
+   "shrank",
+   "shrunk"
+  ],
+  [
+   "shrunk"
+  ]
+ ],
+ [
+  "shut",
+  [
+   "shut"
+  ],
+  [
+   "shut"
+  ]
+ ],
+ [
+  "sing",
+  [
+   "sang"
+  ],
+  [
+   "sung"
+  ]
+ ],
+ [
+  "sink",
+  [
+   "sank",
+   "sunk"
+  ],
+  [
+   "sunk"
+  ]
+ ],
+ [
+  "sit",
+  [
+   "sat"
+  ],
+  [
+   "sat"
+  ]
+ ],
+ [
+  "slay",
+  [
+   "slew"
+  ],
+  [
+   "slain"
+  ]
+ ],
+ [
+  "sleep",
+  [
+   "slept"
+  ],
+  [
+   "slept"
+  ]
+ ],
+ [
+  "slide",
+  [
+   "slid"
+  ],
+  [
+   "slid"
+  ]
+ ],
+ [
+  "sling",
+  [
+   "slung"
+  ],
+  [
+   "slung"
+  ]
+ ],
+ [
+  "speak",
+  [
+   "spoke"
+  ],
+  [
+   "spoken"
+  ]
+ ],
+ [
+  "spend",
+  [
+   "spent"
+  ],
+  [
+   "spent"
+  ]
+ ],
+ [
+  "spin",
+  [
+   "spun"
+  ],
+  [
+   "spun"
+  ]
+ ],
+ [
+  "split",
+  [
+   "split"
+  ],
+  [
+   "split"
+  ]
+ ],
+ [
+  "spread",
+  [
+   "spread"
+  ],
+  [
+   "spread"
+  ]
+ ],
+ [
+  "spring",
+  [
+   "sprang",
+   "sprung"
+  ],
+  [
+   "sprung"
+  ]
+ ],
+ [
+  "stand",
+  [
+   "stood"
+  ],
+  [
+   "stood"
+  ]
+ ],
+ [
+  "steal",
+  [
+   "stole"
+  ],
+  [
+   "stolen"
+  ]
+ ],
+ [
+  "stick",
+  [
+   "stuck"
+  ],
+  [
+   "stuck"
+  ]
+ ],
+ [
+  "sting",
+  [
+   "stung"
+  ],
+  [
+   "stung"
+  ]
+ ],
+ [
+  "stink",
+  [
+   "stank",
+   "stunk"
+  ],
+  [
+   "stunk"
+  ]
+ ],
+ [
+  "strike",
+  [
+   "struck"
+  ],
+  [
+   "struck"
+  ]
+ ],
+ [
+  "strive",
+  [
+   "strove"
+  ],
+  [
+   "striven"
+  ]
+ ],
+ [
+  "swear",
+  [
+   "swore"
+  ],
+  [
+   "sworn"
+  ]
+ ],
+ [
+  "sweep",
+  [
+   "swept"
+  ],
+  [
+   "swept"
+  ]
+ ],
+ [
+  "swim",
+  [
+   "swam"
+  ],
+  [
+   "swum"
+  ]
+ ],
+ [
+  "swing",
+  [
+   "swung"
+  ],
+  [
+   "swung"
+  ]
+ ],
+ [
+  "take",
+  [
+   "took"
+  ],
+  [
+   "taken"
+  ]
+ ],
+ [
+  "teach",
+  [
+   "taught"
+  ],
+  [
+   "taught"
+  ]
+ ],
+ [
+  "tear",
+  [
+   "tore"
+  ],
+  [
+   "torn"
+  ]
+ ],
+ [
+  "tell",
+  [
+   "told"
+  ],
+  [
+   "told"
+  ]
+ ],
+ [
+  "think",
+  [
+   "thought"
+  ],
+  [
+   "thought"
+  ]
+ ],
+ [
+  "throw",
+  [
+   "threw"
+  ],
+  [
+   "thrown"
+  ]
+ ],
+ [
+  "tread",
+  [
+   "trod"
+  ],
+  [
+   "trodden",
+   "trod"
+  ]
+ ],
+ [
+  "wake",
+  [
+   "woke",
+   "waked"
+  ],
+  [
+   "woken",
+   "waked"
+  ]
+ ],
+ [
+  "wear",
+  [
+   "wore"
+  ],
+  [
+   "worn"
+  ]
+ ],
+ [
+  "weep",
+  [
+   "wept"
+  ],
+  [
+   "wept"
+  ]
+ ],
+ [
+  "understand",
+  [
+   "understood"
+  ],
+  [
+   "understood"
+  ]
+ ],
+ [
+  "win",
+  [
+   "won"
+  ],
+  [
+   "won"
+  ]
+ ],
+ [
+  "wind",
+  [
+   "wound"
+  ],
+  [
+   "wound"
+  ]
+ ],
+ [
+  "wring",
+  [
+   "wrung"
+  ],
+  [
+   "wrung"
+  ]
+ ],
+ [
+  "write",
+  [
+   "wrote"
+  ],
+  [
+   "written"
+  ]
+ ]
+];
+// Poziomy są zagnieżdżone: podstawowy ⊂ średni ⊂ zaawansowany.
+// Dobór dydaktyczny według częstego użycia i przydatności w codziennej komunikacji,
+// a nie ścisły ranking jednego korpusu. Podstawowy: czynności dnia codziennego,
+// komunikacja, myślenie, przemieszczanie się. Średni: praca, nauka, zakupy,
+// zmiany, relacje i czas wolny. Zaawansowany: pełny zestaw 141 czasowników.
+// Źródło pełnego zestawu: Zestawienie_czasownikow_nieregularnych.pdf.
+const common40 = ["be", "have", "do", "say", "go", "get", "make", "know", "think", "take", "see", "come", "find", "give", "tell", "feel", "become", "leave", "put", "mean", "keep", "let", "begin", "hear", "run", "bring", "write", "sit", "stand", "lose", "pay", "meet", "read", "buy", "speak", "eat", "drink", "sleep", "drive", "understand"];
+const common80 = [...common40, ...["set", "hold", "show", "build", "send", "spend", "lead", "grow", "fall", "cut", "sell", "win", "draw", "break", "hit", "catch", "choose", "fight", "teach", "wear", "forget", "ride", "throw", "fly", "sing", "swim", "wake", "hurt", "cost", "learn", "deal", "dream", "ring", "lay", "lie", "rise", "shake", "hang", "stick", "beat"]];
+const ranges = {"40": common40, "80": common80, "141": verbData.map(v => v[0])};
+const levelNames = {"40": "podstawowy", "80": "średni", "141": "zaawansowany"};
+function createVerbs(scope) {
+ return ranges[scope].map(name => {
+  const [, past, participle] = verbData.find(v => v[0] === name);
+  return {name, past, participle, good: 0, bad: 0, asked: 0, needsReview: false, weight: 1};
+ });
+}
+let verbs = createVerbs("40");
+const $ = id => document.getElementById(id);
+const inputs = [$('answer')];
+const sessions = new Map([['simple:40', verbs]]);
+let mode = 'simple', scope = '40', resetOnConfirm = false;
+function expectedAnswers(verb) {
+ return mode === 'simple' ? verb.past : verb.participle;
+}
+let current = null, phase = 'idle', deadline = 0, remaining = 20000, round = 0;
+let interval = null, advance = null;
+function clearTimers() { clearInterval(interval); clearTimeout(advance); }
+function renderHistory() {
+ for (const [key, id] of [['good','good-list'], ['bad','bad-list']]) {
+  const list = $(id); list.replaceChildren();
+  for (const element of verbs.filter(e => key === 'bad' ? e.needsReview : e.good > 0 && !e.needsReview)) {
+   const chip = document.createElement('span'); chip.className = 'chip';
+   chip.textContent = element.name;
+   const count = document.createElement('small'); count.textContent = '× ' + element[key];
+   chip.append(count); list.append(chip);
+  }
+  if (!list.children.length) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'Tu pojawią się Twoje odpowiedzi.'; list.append(empty); }
+ }
+ $('correct').textContent = verbs.reduce((n, e) => n + e.good, 0);
+ $('wrong').textContent = verbs.reduce((n, e) => n + e.bad, 0);
+}
+function draw() {
+ // Po zadaniu pytania różnica względem minimum nadal musi wynosić najwyżej 2.
+ const minimum = Math.min(...verbs.map(e => e.asked));
+ const eligible = verbs.filter(e => e.asked < minimum + 2);
+ const alternatives = eligible.filter(e => e !== current);
+ // Limit różnicy jest ważniejszy niż unikanie powtórzenia, jeśli brak alternatyw.
+ const pool = alternatives.length ? alternatives : eligible;
+ let ticket = Math.random() * pool.reduce((n, e) => n + e.weight, 0);
+ return pool.find(e => (ticket -= e.weight) < 0) || pool[pool.length - 1];
+}
+function tick() {
+ remaining = Math.max(0, deadline - performance.now());
+ $('timer').textContent = Math.ceil(remaining / 1000) + ' s';
+ $('timer').classList.toggle('urgent', remaining <= 3000);
+ $('timebar').value = remaining;
+ if (remaining <= 0) finish(true);
+}
+function next() {
+ clearTimers(); current = draw(); current.asked++; phase = 'question'; round++;
+ $('round').textContent = 'Pytanie ' + round;
+ $('verb').textContent = current.name;
+ inputs.forEach(input => { input.value = ''; input.readOnly = false; input.disabled = false; }); $('submit').disabled = false;
+ $('feedback').textContent = ''; $('feedback').className = '';
+ $('toggle').textContent = 'Pauza'; $('toggle').disabled = false;
+ deadline = performance.now() + 20000; tick(); interval = setInterval(tick, 50); $('answer').focus();
+}
+function finish(timeout) {
+ if (phase !== 'question') return;
+ clearTimers(); phase = 'feedback';
+ const correct = !timeout && expectedAnswers(current).includes($('answer').value.trim().toLowerCase().replace(/\s+/g, ' '));
+ current.needsReview = !correct;
+ if (correct) { current.good++; current.weight = Math.max(1, current.weight - 1); }
+ else { current.bad++; current.weight = Math.min(10, current.weight + 3); }
+ // Zachowaj fokus i klawiaturę telefonu podczas krótkiej przerwy.
+ inputs.forEach(input => { input.readOnly = true; }); $('submit').disabled = true;
+ const delay = correct ? 1000 : 3000;
+ const waitMessage = correct ? '1 sekundę' : '3 sekundy';
+ $('feedback').className = correct ? 'good' : 'bad';
+ $('feedback').textContent = (correct ? 'Dobrze! ' : timeout ? 'Czas minął. ' : 'Nie tym razem. ') + current.name + ' → ' + expectedAnswers(current).join(' / ') + '. Następne pytanie za ' + waitMessage + '.';
+ $('toggle').textContent = 'Zatrzymaj'; renderHistory();
+ advance = setTimeout(next, delay);
+}
+inputs.forEach(input => input.addEventListener('input', () => {
+ const start = input.selectionStart, end = input.selectionEnd;
+ input.value = input.value.toLowerCase();
+ input.setSelectionRange(start, end);
+}));
+$('form').addEventListener('submit', event => {
+ event.preventDefault();
+ if (phase !== 'question') return;
+ if (performance.now() >= deadline) { tick(); return; }
+ const empty = inputs.find(input => !input.value.trim());
+ if (empty) { empty.focus(); return; }
+ finish(false);
+});
+$('toggle').addEventListener('click', () => {
+ $('toggle').classList.remove('awaiting-start');
+ if (phase === 'question') {
+  tick();
+  if (phase !== 'question') return;
+  clearTimers(); phase = 'paused'; $('verb').textContent = 'Pauza';
+  inputs.forEach(input => { input.disabled = true; }); $('submit').disabled = true; $('toggle').textContent = 'Wznów';
+ } else if (phase === 'paused') {
+  phase = 'question'; $('verb').textContent = current.name;
+  inputs.forEach(input => { input.disabled = false; }); $('submit').disabled = false; $('toggle').textContent = 'Pauza';
+  deadline = performance.now() + remaining; tick(); interval = setInterval(tick, 50); $('answer').focus();
+ } else if (phase === 'feedback') {
+  clearTimers(); phase = 'stopped'; $('toggle').textContent = 'Kontynuuj';
+  $('feedback').textContent = $('feedback').textContent.replace(/ Następne pytanie za [13] sekund[ęy]\./, '');
+ } else if (phase === 'idle') { openSettings(false); }
+ else { next(); }
+});
+function openSettings(reset) {
+ $('toggle').classList.remove('awaiting-start');
+ // Opening settings pauses the current exercise; cancelling keeps it paused.
+ if (phase === 'question' || phase === 'feedback') $('toggle').click();
+ clearTimers();
+ resetOnConfirm = reset;
+ $('mode').value = mode; $('scope').value = scope;
+ $('settings').showModal();
+}
+$('cancel-settings').addEventListener('click', () => $('settings').close());
+$('settings-form').addEventListener('submit', event => {
+ event.preventDefault();
+ const selectedMode = $('mode').value, selectedScope = $('scope').value;
+ if (!['simple', 'participle'].includes(selectedMode) || !Object.hasOwn(ranges, selectedScope)) return;
+ clearTimers();
+ mode = selectedMode; scope = selectedScope;
+ const key = mode + ':' + scope;
+ if (resetOnConfirm || !sessions.has(key)) sessions.set(key, createVerbs(scope));
+ verbs = sessions.get(key);
+ current = null;
+ round = verbs.reduce((sum, verb) => sum + verb.asked, 0);
+ const title = mode === 'simple' ? 'II forma - Past Simple' : 'III forma - Past Participle';
+ const rangeTitle = levelNames[scope] + ' · ' + verbs.length + ' czasowników';
+ $('selection-summary').textContent = title + ' · ' + rangeTitle + ' · 20 s';
+ $('prompt').textContent = 'Podaj: ' + title;
+ $('answer-label').textContent = (mode === 'simple' ? 'Past Simple (II forma)' : 'Past Participle (III forma)') + ', poziom ' + levelNames[scope];
+ $('answer').placeholder = mode === 'simple' ? 'np. went' : 'np. gone';
+ $('hint').textContent = mode === 'simple'
+  ? 'Wpisz II formę małymi literami, np. go → went. Dla „be” wystarczy „was” lub „were”.'
+  : 'Wpisz samą III formę małymi literami, np. go → gone. Akceptujemy warianty brytyjskie i amerykańskie, np. got lub gotten.';
+ $('stats-title').textContent = 'Twój trening · ' + title;
+ $('settings').close();
+ renderHistory(); next();
+});
+$('reset').addEventListener('click', () => openSettings(true));
+renderHistory();
+</script>
+</body>
+</html>
